@@ -1,4 +1,4 @@
-import { Image, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Image, Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 export default function HomeScreen() {
   return (
@@ -23,7 +23,22 @@ export default function HomeScreen() {
             I enjoy learning technology, programming,
             and creating useful applications.
           </Text>
-        </View>
+
+          <Pressable
+          onPress={() =>
+            Linking.openURL(
+              'https://github.com/eestavas051806'
+            )
+          }
+          style={styles.githubButton}
+        >
+          <Text style={styles.githubText}>
+            GitHub
+          </Text>
+        </Pressable>
+
+      </View>
+       
 
         <Image
           source={require('../../assets/images/elisha.jpg')}
@@ -191,6 +206,21 @@ const styles = StyleSheet.create({
     lineHeight: 23,
     marginTop: 18,
   },
+
+  githubButton: {
+  backgroundColor: '#FFFFFF',
+  paddingVertical: 12,
+  paddingHorizontal: 28,
+  borderRadius: 25,
+  marginTop: 20,
+  alignSelf: 'flex-start',
+},
+
+githubText: {
+  color: '#2563EB',
+  fontSize: 16,
+  fontWeight: 'bold',
+},
 
   profileImage: {
     width: 190,

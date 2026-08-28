@@ -1,137 +1,198 @@
-import { Image, Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import {
+  Image,
+  Linking,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  View,
+} from 'react-native';
 
 export default function HomeScreen() {
+  const openGitHub = () => {
+    Linking.openURL('https://github.com/eestavas051806');
+  };
+
+  const openFacebook = () => {
+    Linking.openURL(
+      'https://www.facebook.com/elishamaeestavas.managat'
+    );
+  };
+
   return (
     <ScrollView
-      contentContainerStyle={styles.container}
+      style={styles.container}
       showsVerticalScrollIndicator={false}
     >
-
       {/* HERO SECTION */}
       <View style={styles.hero}>
-        <View style={styles.heroText}>
-
-          <Text style={styles.name}>
-            Elisha Mae{'\n'}Estavas
-          </Text>
-
-          <Text style={styles.role}>
-            Student & Future Developer
-          </Text>
-
-          <Text style={styles.introduction}>
-            I enjoy learning technology, programming,
-            and creating useful applications.
-          </Text>
-
-          <Pressable
-          onPress={() =>
-            Linking.openURL(
-              'https://github.com/eestavas051806'
-            )
-          }
-          style={styles.githubButton}
-        >
-          <Text style={styles.githubText}>
-            GitHub
-          </Text>
-        </Pressable>
-
-      </View>
-       
-
         <Image
           source={require('../../assets/images/elisha.jpg')}
           style={styles.profileImage}
         />
+
+        <Text style={styles.name}>
+          Elisha Mae Estavas
+        </Text>
+
+        <Text style={styles.role}>
+          Student & Future Developer
+        </Text>
+
+        <Text style={styles.introduction}>
+          I enjoy learning technology, programming,
+          and creating useful applications. And also i like to travel in different cities.
+        </Text>
+
+        {/* SOCIAL BUTTONS */}
+        <View style={styles.buttonContainer}>
+          <Pressable
+            style={styles.githubButton}
+            onPress={openGitHub}
+          >
+            <Text style={styles.githubText}>
+              GitHub
+            </Text>
+          </Pressable>
+
+          <Pressable
+            style={styles.facebookButton}
+            onPress={openFacebook}
+          >
+            <Text style={styles.facebookText}>
+              Facebook
+            </Text>
+          </Pressable>
+        </View>
       </View>
 
       {/* ABOUT ME */}
       <View style={styles.section}>
-        <Text style={styles.heading}>About Me</Text>
+        <Text style={styles.heading}>
+          About Me
+        </Text>
 
         <Text style={styles.description}>
-          I am passionate about learning new things, especially
-          in programming and information technology. I enjoy
-          exploring different technologies and improving my
-          skills through projects.
+          I am passionate about learning new things,
+          especially in programming and information
+          technology. I enjoy exploring different
+          technologies and improving my skills through
+          projects.
         </Text>
       </View>
 
       {/* SKILLS */}
       <View style={styles.section}>
-        <Text style={styles.heading}>My Skills</Text>
+        <Text style={styles.heading}>
+          My Skills
+        </Text>
 
-        <View style={styles.cardContainer}>
+        <View style={styles.card}>
+          <Text style={styles.skillIcon}>
+            JS
+          </Text>
 
-          <View style={styles.skillCard}>
-            <Text style={styles.skillIcon}>JS</Text>
-            <Text style={styles.skillTitle}>JavaScript</Text>
-            <Text style={styles.skillText}>
-              Web programming
-            </Text>
-          </View>
+          <Text style={styles.cardTitle}>
+            JavaScript
+          </Text>
 
-          <View style={styles.skillCard}>
-            <Text style={styles.skillIcon}>RN</Text>
-            <Text style={styles.skillTitle}>React Native</Text>
-            <Text style={styles.skillText}>
-              Mobile development
-            </Text>
-          </View>
+          <Text style={styles.cardText}>
+            Web programming
+          </Text>
+        </View>
 
-          <View style={styles.skillCard}>
-            <Text style={styles.skillIcon}>C#</Text>
-            <Text style={styles.skillTitle}>C#</Text>
-            <Text style={styles.skillText}>
-              Application development
-            </Text>
-          </View>
+        <View style={styles.card}>
+          <Text style={styles.skillIcon}>
+            RN
+          </Text>
 
-          <View style={styles.skillCard}>
-            <Text style={styles.skillIcon}>DB</Text>
-            <Text style={styles.skillTitle}>SQL / Database</Text>
-            <Text style={styles.skillText}>
-              Basic database skills
-            </Text>
-          </View>
+          <Text style={styles.cardTitle}>
+            React Native
+          </Text>
 
+          <Text style={styles.cardText}>
+            Mobile development
+          </Text>
+        </View>
+
+        <View style={styles.card}>
+          <Text style={styles.skillIcon}>
+            C#
+          </Text>
+
+          <Text style={styles.cardTitle}>
+            C#
+          </Text>
+
+          <Text style={styles.cardText}>
+            Application development
+          </Text>
+        </View>
+
+        <View style={styles.card}>
+          <Text style={styles.skillIcon}>
+            DB
+          </Text>
+
+          <Text style={styles.cardTitle}>
+            SQL / Database
+          </Text>
+
+          <Text style={styles.cardText}>
+            Basic database skills
+          </Text>
         </View>
       </View>
 
       {/* HOBBIES */}
       <View style={styles.section}>
-        <Text style={styles.heading}>My Hobbies</Text>
+        <Text style={styles.heading}>
+          My Hobbies
+        </Text>
 
-        <View style={styles.hobbyContainer}>
+        <View style={styles.hobby}>
+          <Text style={styles.hobbyIcon}>
+            ♪
+          </Text>
 
-          <View style={styles.hobbyItem}>
-            <Text style={styles.hobbyIcon}>♪</Text>
-            <Text style={styles.hobbyText}>Listening to Music</Text>
-          </View>
+          <Text style={styles.hobbyText}>
+            Listening to Music
+          </Text>
+        </View>
 
-          <View style={styles.hobbyItem}>
-            <Text style={styles.hobbyIcon}>⌨</Text>
-            <Text style={styles.hobbyText}>Using Technology</Text>
-          </View>
+        <View style={styles.hobby}>
+          <Text style={styles.hobbyIcon}>
+            ⌨
+          </Text>
 
-          <View style={styles.hobbyItem}>
-            <Text style={styles.hobbyIcon}>+</Text>
-            <Text style={styles.hobbyText}>Creating Projects</Text>
-          </View>
+          <Text style={styles.hobbyText}>
+            Using Technology
+          </Text>
+        </View>
 
-          <View style={styles.hobbyItem}>
-            <Text style={styles.hobbyIcon}>✦</Text>
-            <Text style={styles.hobbyText}>Learning New Things</Text>
-          </View>
+        <View style={styles.hobby}>
+          <Text style={styles.hobbyIcon}>
+            +
+          </Text>
 
+          <Text style={styles.hobbyText}>
+            Creating Projects
+          </Text>
+        </View>
+
+        <View style={styles.hobby}>
+          <Text style={styles.hobbyIcon}>
+            ✦
+          </Text>
+
+          <Text style={styles.hobbyText}>
+            Learning New Things
+          </Text>
         </View>
       </View>
 
       {/* CONTACT */}
       <View style={styles.contact}>
-        
-
         <Text style={styles.contactTitle}>
           Let's Connect
         </Text>
@@ -140,8 +201,36 @@ export default function HomeScreen() {
           Thank you for visiting my portfolio!
         </Text>
 
+        <Text style={styles.contactInfo}>
+          Email
+        </Text>
+
         <Text style={styles.email}>
           elishamae@example.com
+        </Text>
+
+        <Text style={styles.contactInfo}>
+          GitHub
+        </Text>
+
+        <Text style={styles.contactValue}>
+          github.com/eestavas051806
+        </Text>
+
+        <Text style={styles.contactInfo}>
+          Facebook
+        </Text>
+
+        <Text style={styles.contactValue}>
+          facebook.com/elishamaeestavas.managat
+        </Text>
+
+        <Text style={styles.contactInfo}>
+          Phone
+        </Text>
+
+        <Text style={styles.contactValue}>
+          09XXXXXXXXX
         </Text>
       </View>
 
@@ -149,137 +238,120 @@ export default function HomeScreen() {
       <Text style={styles.footer}>
         © 2026 Elisha Mae Estavas
       </Text>
-
     </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-
   /* MAIN CONTAINER */
   container: {
+    flex: 1,
     backgroundColor: '#F8FAFC',
-    paddingBottom: 40,
   },
 
   /* HERO */
   hero: {
     backgroundColor: '#0F172A',
-    paddingHorizontal: 35,
-    paddingVertical: 60,
-    flexDirection: 'row',
+    paddingHorizontal: 30,
+    paddingVertical: 50,
     alignItems: 'center',
-    justifyContent: 'space-between',
-    minHeight: 430,
   },
 
-  heroText: {
-    flex: 1,
-    paddingRight: 20,
-  },
-
-  smallTitle: {
-    color: '#60A5FA',
-    fontSize: 14,
-    fontWeight: 'bold',
-    letterSpacing: 2,
-    marginBottom: 12,
+  profileImage: {
+    width: 170,
+    height: 170,
+    borderRadius: 85,
+    borderWidth: 6,
+    borderColor: '#2563EB',
+    marginBottom: 25,
   },
 
   name: {
     color: '#FFFFFF',
-    fontSize: 42,
+    fontSize: 36,
     fontWeight: 'bold',
-    lineHeight: 48,
+    textAlign: 'center',
   },
 
   role: {
     color: '#93C5FD',
     fontSize: 18,
     fontWeight: '600',
-    marginTop: 15,
+    marginTop: 12,
+    textAlign: 'center',
   },
 
   introduction: {
     color: '#CBD5E1',
     fontSize: 15,
     lineHeight: 23,
-    marginTop: 18,
+    marginTop: 15,
+    textAlign: 'center',
+    maxWidth: 350,
+  },
+
+  /* BUTTONS */
+  buttonContainer: {
+    flexDirection: 'row',
+    marginTop: 25,
+    gap: 12,
   },
 
   githubButton: {
-  backgroundColor: '#FFFFFF',
-  paddingVertical: 12,
-  paddingHorizontal: 28,
-  borderRadius: 25,
-  marginTop: 20,
-  alignSelf: 'flex-start',
-},
+    backgroundColor: '#FFFFFF',
+    paddingVertical: 12,
+    paddingHorizontal: 25,
+    borderRadius: 25,
+  },
 
-githubText: {
-  color: '#2563EB',
-  fontSize: 16,
-  fontWeight: 'bold',
-},
+  githubText: {
+    color: '#2563EB',
+    fontSize: 16,
+    fontWeight: 'bold',
+  },
 
-  profileImage: {
-    width: 190,
-    height: 190,
-    borderRadius: 95,
-    borderWidth: 6,
-    borderColor: '#2563EB',
+  facebookButton: {
+    backgroundColor: '#1877F2',
+    paddingVertical: 12,
+    paddingHorizontal: 25,
+    borderRadius: 25,
+  },
+
+  facebookText: {
+    color: '#FFFFFF',
+    fontSize: 16,
+    fontWeight: 'bold',
   },
 
   /* SECTIONS */
   section: {
-    marginHorizontal: 28,
-    marginTop: 25,
-    padding: 28,
+    marginHorizontal: 20,
+    marginTop: 20,
+    padding: 24,
     backgroundColor: '#FFFFFF',
-    borderRadius: 20,
-    shadowColor: '#000000',
-    shadowOffset: {
-      width: 0,
-      height: 4,
-    },
-    shadowOpacity: 0.08,
-    shadowRadius: 10,
+    borderRadius: 18,
     elevation: 3,
-  },
-
-  sectionNumber: {
-    color: '#2563EB',
-    fontSize: 13,
-    fontWeight: 'bold',
-    letterSpacing: 2,
-    marginBottom: 5,
   },
 
   heading: {
     color: '#0F172A',
-    fontSize: 28,
+    fontSize: 27,
     fontWeight: 'bold',
     marginBottom: 15,
   },
 
   description: {
     color: '#475569',
-    fontSize: 16,
-    lineHeight: 26,
+    fontSize: 15,
+    lineHeight: 25,
   },
 
   /* SKILLS */
-  cardContainer: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: 15,
-  },
-
-  skillCard: {
-    width: '47%',
+  card: {
     backgroundColor: '#EFF6FF',
     padding: 18,
-    borderRadius: 15,
+    borderRadius: 14,
+    marginBottom: 12,
     borderWidth: 1,
     borderColor: '#DBEAFE',
   },
@@ -288,32 +360,29 @@ githubText: {
     color: '#2563EB',
     fontSize: 16,
     fontWeight: 'bold',
-    marginBottom: 12,
+    marginBottom: 8,
   },
 
-  skillTitle: {
+  cardTitle: {
     color: '#0F172A',
-    fontSize: 17,
+    fontSize: 18,
     fontWeight: 'bold',
   },
 
-  skillText: {
+  cardText: {
     color: '#64748B',
     fontSize: 13,
     marginTop: 5,
   },
 
   /* HOBBIES */
-  hobbyContainer: {
-    gap: 12,
-  },
-
-  hobbyItem: {
+  hobby: {
     flexDirection: 'row',
     alignItems: 'center',
     backgroundColor: '#F8FAFC',
     padding: 15,
     borderRadius: 12,
+    marginBottom: 10,
     borderLeftWidth: 4,
     borderLeftColor: '#2563EB',
   },
@@ -327,39 +396,52 @@ githubText: {
 
   hobbyText: {
     color: '#334155',
-    fontSize: 16,
+    fontSize: 15,
     fontWeight: '600',
   },
 
   /* CONTACT */
   contact: {
-    marginHorizontal: 28,
-    marginTop: 25,
-    padding: 35,
+    marginHorizontal: 20,
+    marginTop: 20,
+    padding: 30,
     backgroundColor: '#2563EB',
-    borderRadius: 20,
+    borderRadius: 18,
     alignItems: 'center',
   },
 
   contactTitle: {
     color: '#FFFFFF',
-    fontSize: 30,
+    fontSize: 29,
     fontWeight: 'bold',
-    marginTop: 5,
   },
 
   contactText: {
     color: '#DBEAFE',
-    fontSize: 15,
+    fontSize: 14,
     marginTop: 10,
     textAlign: 'center',
   },
 
+  contactInfo: {
+    color: '#DBEAFE',
+    fontSize: 13,
+    fontWeight: 'bold',
+    marginTop: 18,
+  },
+
   email: {
     color: '#FFFFFF',
-    fontSize: 16,
+    fontSize: 15,
     fontWeight: 'bold',
-    marginTop: 15,
+    marginTop: 5,
+  },
+
+  contactValue: {
+    color: '#FFFFFF',
+    fontSize: 15,
+    marginTop: 5,
+    textAlign: 'center',
   },
 
   /* FOOTER */
@@ -367,7 +449,7 @@ githubText: {
     color: '#64748B',
     textAlign: 'center',
     fontSize: 13,
-    marginTop: 25,
+    marginTop: 22,
+    marginBottom: 30,
   },
-
 });
